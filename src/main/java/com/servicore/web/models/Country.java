@@ -6,6 +6,8 @@ import java.util.List;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -46,10 +48,12 @@ public class Country {
         return name;
     }
 
+    @JsonIgnore 
     public List<Departament> getDepartaments() {
         return departaments;
     }
 
+    @JsonIgnore 
     public List<Customer> getCustomers() {
         return customers;
     }

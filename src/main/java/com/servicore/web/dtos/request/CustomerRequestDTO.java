@@ -32,6 +32,14 @@ public class CustomerRequestDTO {
     @Positive(message = "El ID del pais debe ser positivo.")
     private Long countryId;
 
+    @NotNull(message = "El ID del departamento es requerido.")
+    @Positive(message = "El ID del departamento debe ser positivo.")
+    private Long departamentId;
+
+    @NotNull(message = "El ID del municipio es requerido.")
+    @Positive(message = "El ID del municipio debe ser requerido.")
+    private Long municipalityId;
+
     @NotBlank(message = "La direccion es requerida.")
     @Size(max = 255, message = "La direccion no debe superar los 255 caracteres.")
     private String address;
@@ -85,6 +93,22 @@ public class CustomerRequestDTO {
 
     public void setCountryId(Long countryId) {
         this.countryId = countryId;
+    }
+
+    public Long getDepartamentId() {
+        return departamentId;
+    }
+
+    public void setDepartamentId(Long departamentId) {
+        this.departamentId = departamentId;
+    }
+
+    public Long getMunicipalityId() {
+        return municipalityId;
+    }
+
+    public void setMunicipalityId(Long municipalityId) {
+        this.municipalityId = municipalityId;
     }
 
     public String getAddress() {
