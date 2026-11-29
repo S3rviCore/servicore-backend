@@ -36,6 +36,14 @@ public class Customer {
     @JoinColumn(name = "country_id", nullable = false)
     private Country country;
 
+    @ManyToOne
+    @JoinColumn(name = "departament_id")
+    private Departament departament;
+
+    @ManyToOne
+    @JoinColumn(name = "municipality_id")
+    private Municipality municipality;
+
     @OneToMany(mappedBy = "customer")
     private List<WorkOrder> workOrders; 
 
@@ -122,6 +130,22 @@ public class Customer {
 
     public void setCountry(Country country) {
         this.country = country;
+    }
+
+    public Departament getDepartament() {
+        return departament;
+    }
+
+    public void setDepartament(Departament departament) {
+        this.departament = departament;
+    }
+
+    public Municipality getMunicipality() {
+        return municipality;
+    }
+
+    public void setMunicipality(Municipality municipality) {
+        this.municipality = municipality;
     }
 
     public List<WorkOrder> getWorkOrders() {

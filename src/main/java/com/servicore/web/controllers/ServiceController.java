@@ -39,7 +39,7 @@ public class ServiceController {
     }
 
     @PostMapping 
-    public ServiceResponseDTO createService(@RequestBody ServiceRequestDTO dto) {
+    public ServiceResponseDTO createService(@Valid @RequestBody ServiceRequestDTO dto) {
         return serviceService.createService(dto);
     }
 
