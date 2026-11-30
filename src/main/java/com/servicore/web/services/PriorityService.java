@@ -52,7 +52,7 @@ public class PriorityService {
     }
 
     public PriorityResponseDTO toResponseDTO(Priority priority) {
-        return new PriorityResponseDTO(priority.getName());
+        return new PriorityResponseDTO(priority.getId(), priority.getName());
     }
 
 }
