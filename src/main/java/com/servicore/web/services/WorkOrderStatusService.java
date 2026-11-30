@@ -57,7 +57,7 @@ public class WorkOrderStatusService {
     }
 
     public WorkOrderStatusResponseDTO toResponseDTO(WorkOrderStatus workOrderStatus) {
-        return new WorkOrderStatusResponseDTO(workOrderStatus.getName());
+        return new WorkOrderStatusResponseDTO(workOrderStatus.getId(), workOrderStatus.getName());
     }
 
 }
