@@ -147,6 +147,75 @@ public class WorkOrderService {
         return toResponseDTO(saved);
     }
 
+    @Transactional
+    public WorkOrderResponseDTO updateStatus(Long workOrderId, Long companyId, Long statusId) {
+
+        WorkOrder workOrder = findOrderOfCompany(workOrderId, companyId);
+
+        WorkOrderStatus status = workOrderStatusRepository.findById(statusId)
+            .orElseThrow(() -> new ResourceNotFoundException("Estado de orden no encontrado."));
+
+        workOrder.setWorkOrderStatus(status);
+
+        return toResponseDTO(workOrder);
+    }
+
+    @Transactional
+    public WorkOrderResponseDTO updateWorkOrder(Long workOrderId, WorkOrderRequestDTO dto) {
+
+        WorkOrder workOrder = findOrderOfCompany(workOrderId, dto.getCompanyId());
+
+        Customer customer = customerRepository.findById(dto.getCustomerId())
+            .orElseThrow(() -> new ResourceNotFoundException("Cliente no encontrado."));
+
+        ServiceModel service = serviceRepository.findById(dto.getServiceId())
+            .orElseThrow(() -> new ResourceNotFoundException("Servicio no encontrado."));
+
+        Priority priority = priorityRepository.findById(dto.getPriorityId())
+            .orElseThrow(() -> new ResourceNotFoundException("Prioridad no encontrada."));
+
+        WorkOrderStatus status = workOrderStatusRepository.findById(dto.getWorkOrderStatusId())
+            .orElseThrow(() -> new ResourceNotFoundException("Estado de orden no encontrado."));
+
+        workOrder.setCustomer(customer);
+        workOrder.setService(service);
+        workOrder.setProgrammedDate(dto.getProgrammedDate());
+        workOrder.setServiceAddress(dto.getServiceAddress());
+        workOrder.setProblemDescription(dto.getProblemDescription());
+        workOrder.setPriority(priority);
+        workOrder.setWorkOrderStatus(status);
+
+        if (!sameTechnicians(workOrder.getId(), dto.getTechnicians())) {
+            workOrderTechnicianToolRepository.deleteByWorkOrderTechnician_WorkOrder_Id(workOrder.getId());
+            workOrderTechnicianRepository.deleteByWorkOrder_Id(workOrder.getId());
+            workOrderTechnicianRepository.flush();
+            assignTechnicians(workOrder, workOrder.getCompany(), dto.getTechnicians());
+        }
+
+        return toResponseDTO(workOrder);
+    }
+
+    private WorkOrder findOrderOfCompany(Long workOrderId, Long companyId) {
+        WorkOrder workOrder = workOrderRepository.findById(workOrderId)
+            .orElseThrow(() -> new ResourceNotFoundException("Orden no encontrada."));
+
+        if (!workOrder.getCompany().getId().equals(companyId)) {
+            throw new ResourceNotFoundException("Orden no encontrada.");
+        }
+        return workOrder;
+    }
+
+    private boolean sameTechnicians(Long workOrderId, List<WorkOrderTechnicianRequestDTO> requested) {
+        java.util.Map<Long, TechnicianRole> current = new java.util.HashMap<>();
+        workOrderTechnicianRepository.findByWorkOrder_Id(workOrderId)
+            .forEach(a -> current.put(a.getTechnician().getId(), a.getRole()));
+
+        java.util.Map<Long, TechnicianRole> incoming = new java.util.HashMap<>();
+        requested.forEach(t -> incoming.put(t.getTechnicianId(), t.getTechnicianRole()));
+
+        return current.equals(incoming);
+    }
+
 
     private void assignTechnicians(
             WorkOrder workOrder,

@@ -31,15 +31,16 @@ public class WorkOrderStatusService {
 
     }
 
+    /* 
     @Transactional 
     public WorkOrderStatusResponseDTO createWorkOrderStatus(WorkOrderStatusRequestDTO dto) {
-
+        
         WorkOrderStatus workOrderStatus = new WorkOrderStatus(dto.getName());
         WorkOrderStatus saved = workOrderStatusRepository.save(workOrderStatus);
         return toResponseDTO(saved);
-
+        
     }
-
+    
     @Transactional 
     public WorkOrderStatusResponseDTO updateWorkOrderStatus(
         Long workOrderStatusId,
@@ -55,7 +56,8 @@ public class WorkOrderStatusService {
 
         return toResponseDTO(workOrderStatus);
     }
-
+    */
+   
     public WorkOrderStatusResponseDTO toResponseDTO(WorkOrderStatus workOrderStatus) {
         return new WorkOrderStatusResponseDTO(workOrderStatus.getId(), workOrderStatus.getName());
     }
