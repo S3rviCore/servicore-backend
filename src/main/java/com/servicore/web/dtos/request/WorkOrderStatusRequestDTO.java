@@ -1,24 +1,14 @@
 package com.servicore.web.dtos.request;
 
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
 
 public class WorkOrderStatusRequestDTO {
- 
-    @NotBlank(message = "El nombre del estatus es requerido.")
-    @Size(max = 255, message = "El nombre del estatus no debe superar los 255 caracteres.")
-    private String name;
 
-    public WorkOrderStatusRequestDTO() {
+    @NotNull(message = "El ID del estado es requerido.")
+    @Positive(message = "El ID del estado debe ser positivo.")
+    private Long workOrderStatusId;
 
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
+    public Long getWorkOrderStatusId() { return workOrderStatusId; }
+    public void setWorkOrderStatusId(Long workOrderStatusId) { this.workOrderStatusId = workOrderStatusId; }
 }

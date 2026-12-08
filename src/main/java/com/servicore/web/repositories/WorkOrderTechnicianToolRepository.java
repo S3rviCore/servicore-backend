@@ -10,4 +10,6 @@ public interface WorkOrderTechnicianToolRepository extends JpaRepository<WorkOrd
     List<WorkOrderTechnicianTool> findByWorkOrderTechnician_Id(
         Long workOrderTechnicianId
     );   
+
+    void deleteByWorkOrderTechnician_WorkOrder_Id(Long workOrderId);
 }
